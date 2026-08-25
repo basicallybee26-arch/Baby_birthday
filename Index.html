@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 25th Birthday, Baby ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #10070d;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #7d304d44, transparent 30%),
+        radial-gradient(circle at 80% 70%, #c85a7c33, transparent 30%);
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatHeart linear infinite;
+    opacity: 0.8;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Opening screen */
+#opening {
+    position: fixed;
+    inset: 0;
+    background: #10070d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 100;
+    padding: 25px;
+    transition: opacity 1s ease;
+}
+
+.opening-box {
+    max-width: 600px;
+}
+
+.opening-box .small {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #f4a6bd;
+    margin-bottom: 20px;
+}
+
+.opening-box h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 14vw, 100px);
+    color: #ffb6cc;
+    line-height: 1;
+    text-shadow: 0 0 25px #ff6f9a;
+}
+
+.opening-box p {
+    margin: 25px auto;
+    line-height: 1.8;
+    color: #f5dfe6;
+    max-width: 500px;
+}
+
+.open-btn {
+    border: 1px solid #ff8eae;
+    background: linear-gradient(135deg, #8d3655, #d65d83);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #d65d8355;
+}
+
+/* Main */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px 60px;
+}
+
+/* Music */
+.music {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: #241018ee;
+    border: 1px solid #b85c78;
+    border-radius: 50px;
+    padding: 10px 18px;
+    margin-bottom: 35px;
+    backdrop-filter: blur(10px);
+}
+
+.music p {
+    text-align: center;
+    color: #ffb4c9;
+    margin-bottom: 5px;
+}
+
+audio {
+    width: 100%;
+    height: 35px;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 12vw, 110px);
+    color: #ffb2c8;
+    text-shadow: 0 0 30px #ff5c91;
+}
+
+.hero h2 {
+    font-weight: 400;
+    color: #f5d8e1;
+    margin-top: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 25px auto;
+    line-height: 1.9;
+    color: #e8cbd5;
+}
+
+/* Photo gallery */
+.section-title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    color: #ffabc3;
+    font-size: 50px;
+    margin: 35px 0 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.photo {
+    height: 390px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #b85c78;
+    box-shadow: 0 0 25px #000;
+    transition: transform .4s;
+}
+
+.photo:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cards */
+.card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.card {
+    background: #241018cc;
+    border: 1px solid #8e4960;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 0 30px #0005;
+}
+
+.card h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #ffabc3;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #ead7dd;
+    line-height: 1.9;
+}
+
+/* Birthday */
+.birthday {
+    text-align: center;
+    margin: 45px 0;
+    padding: 45px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #2d111c, #180a11);
+    border: 1px solid #a65370;
+}
+
+.birthday h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #ffabc3;
+}
+
+.age {
+    font-size: 75px;
+    color: #fff;
+    margin: 10px;
+}
+
+.birthday p {
+    color: #e8ccd5;
+    line-height: 1.8;
+}
+
+/* Closing */
+.closing {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.closing h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #ffabc3;
+    font-size: 55px;
+}
+
+.closing p {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 2;
+    color: #ead7dd;
+}
+
+.big-heart {
+    font-size: 60px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+footer {
+    text-align: center;
+    color: #9e7481;
+    padding: 20px;
+}
+
+/* Phone */
+@media (max-width: 700px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo {
+        height: 300px;
+    }
+
+    .photo:last-child {
+        grid-column: span 2;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 43px;
+    }
+
+    .birthday h2 {
+        font-size: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening -->
+<div id="opening">
+
+    <div class="opening-box">
+
+        <div class="small">A LITTLE SOMETHING FOR YOU ♡</div>
+
+        <h1>
+            Happy 25th<br>
+            Birthday,<br>
+            Baby
+        </h1>
+
+        <p>
+            I made this little corner of the internet just for you,
+            my love. Even with all these miles between us,
+            I wanted you to have something you could come back to
+            whenever you miss me. ♡
+        </p>
+
+        <button class="open-btn" onclick="openWebsite()">
+            Open your surprise ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<main>
+
+    <!-- Music -->
+    <div class="music">
+
+        <p>🎵 Make You Feel My Love — Adele</p>
+
+        <audio id="music" controls loop>
+            <source src="make-you-feel-my-love.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <h1>Happy Birthday, My Love ♡</h1>
+
+        <h2>To my Baby, my Babe, my handsome boy...</h2>
+
+        <p>
+            Today is all about celebrating YOU.
+            The person who somehow became such a huge part
+            of my heart despite being so many miles away.
+        </p>
+
+    </section>
+
+
+    <!-- Photos -->
+    <h2 class="section-title">
+        My Favorite Person ♡
+    </h2>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="photo1.jpg" alt="My handsome Baby">
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg" alt="My love">
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg" alt="My Babe">
+        </div>
+
+        <div class="photo">
+            <img src="photo4.jpg" alt="My handsome">
+        </div>
+
+        <div class="photo">
+            <img src="photo5.jpg" alt="My favorite person">
+        </div>
+
+    </div>
+
+
+    <!-- Main message -->
+    <div class="card-container">
+
+        <div class="card">
+
+            <h2>Read This When You Miss Me ♡</h2>
+
+            <p>
+                Hey Baby,
+                <br><br>
+
+                If you're reading this because you miss me,
+                I want you to stop for a second and remember
+                that there is someone out here thinking about
+                you too.
+                <br><br>
+
+                Distance can make things difficult, but it
+                doesn't make what we have any less meaningful.
+                Every conversation, every laugh, every little
+                memory we make means so much to me.
+                <br><br>
+
+                So whenever you miss me, imagine me sitting
+                beside you, reminding you that you're loved,
+                appreciated and thought about more than you know.
+                <br><br>
+
+                You're my Baby, my Babe, my handsome boy,
+                and my love.
+                <br><br>
+
+                No matter how far apart we are,
+                you have a very special place in my heart. ♡
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>For My Handsome ♡</h2>
+
+            <p>
+                I hope your 25th year brings you so many
+                beautiful moments.
+                <br><br>
+
+                I hope you laugh until your stomach hurts,
+                accomplish things you're proud of,
+                and have countless reasons to smile.
+                <br><br>
+
+                Most of all, I hope you know how special
+                you are to me.
+                <br><br>
+
+                Happy birthday, my love.
+                I'm so grateful that you exist. ♡
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- 25 -->
+    <section class="birthday">
+
+        <h2>Celebrating...</h2>
+
+        <div class="age">25 ♡</div>
+
+        <p>
+            Twenty-five years of YOU.
+            <br>
+            My handsome boy is officially 25.
+            🎂✨
+        </p>
+
+    </section>
+
+
+    <!-- Closing -->
+    <section class="closing">
+
+        <div class="big-heart">♡</div>
+
+        <h2>Until We're Together</h2>
+
+        <p>
+            Until the distance becomes a memory,
+            I hope this little website reminds you
+            that you're loved.
+            <br><br>
+
+            Thank you for every laugh, every conversation,
+            every memory and every moment we've shared.
+            <br><br>
+
+            Happy 25th Birthday, Baby.
+            <br><br>
+
+            I love you, my Babe.
+            I love you, my handsome.
+            I love you, my love. ♡
+        </p>
+
+        <div class="big-heart">♥</div>
+
+    </section>
+
+</main>
+
+<footer>
+    Made with love ♡ Just for you.
+</footer>
+
+
+<script>
+
+/* Opening screen */
+function openWebsite() {
+
+    document.getElementById("opening").style.opacity = "0";
+
+    setTimeout(function() {
+        document.getElementById("opening").style.display = "none";
+    }, 1000);
+
+    const music = document.getElementById("music");
+
+    music.play().catch(function() {
+        // Phone browsers may require the user to press play.
+    });
+}
+
+
+/* Floating hearts */
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["♥", "♡", "💗", "💕", "💖"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 12000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+  </html>
